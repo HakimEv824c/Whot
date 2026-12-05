@@ -68,7 +68,7 @@ function checkWinner() {
 const symbols = { circle: "●", triangle: "▲", cross: "✚", square: "■", star: "★" };
 
 function cardHTML(card) {
-  return symbols[card.shape] + "<small>" + card.number + "</small>";
+  return symbols[card.shape] + "" + card.number + "";
 }
 
 function showGame() {
@@ -77,7 +77,7 @@ function showGame() {
   const message = document.getElementById("message");
 
   const top = topCard();
-  pileDiv.innerHTML = '<div class="card ' + top.shape + '" style="display:inline-flex">' + cardHTML(top) + "</div>";
+  pileDiv.innerHTML = '' + cardHTML(top) + " ";
   handDiv.innerHTML = "";
 
   playerHand.forEach((card, index) => {
