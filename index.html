@@ -1,14 +1,31 @@
 <!DOCTYPE html>
 <html>
 <head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Whot</title>
+  <style>
+    body { margin: 0; padding: 16px; background: #0b6b3a; color: white; font-family: sans-serif; text-align: center; min-height: 100vh; }
+    h1 { margin: 4px 0 8px; letter-spacing: 4px; }
+    #message { font-size: 20px; margin: 8px; }
+    #pile { margin: 16px auto; min-height: 120px; }
+    #hand { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 16px 0; }
+    .card { width: 70px; height: 100px; background: white; border-radius: 10px; border: 3px solid #222; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 28px; font-weight: bold; box-shadow: 2px 3px 6px rgba(0,0,0,0.4); }
+    .card small { font-size: 14px; text-transform: capitalize; }
+    button.card { cursor: pointer; }
+    .circle { color: #d62828; }
+    .triangle { color: #1d6fd6; }
+    .cross { color: #7b2cbf; }
+    .square { color: #e07b00; }
+    .star { color: #2a9d3f; }
+    #draw { padding: 12px 24px; font-size: 18px; border-radius: 10px; border: none; background: #ffd60a; font-weight: bold; }
+  </style>
 </head>
 <body>
-  <h1>Whot</h1>
+  <h1>WHOT</h1>
   <div id="message"></div>
   <div id="pile"></div>
   <div id="hand"></div>
-  <button onclick="drawCard(playerHand); computerTurn(); showGame();">Draw a card</button>
+  <button id="draw" onclick="drawCard(playerHand); computerTurn(); showGame();">Draw a card</button>
   <script src="game.js"></script>
 </body>
 </html>
