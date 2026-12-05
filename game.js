@@ -7,7 +7,6 @@ for (const shape of shapes) {
   }
 }
 
-console.log(deck.length);
 function shuffle(cards) {
   for (let i = cards.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -19,8 +18,6 @@ shuffle(deck);
 
 const playerHand = deck.splice(0, 5);
 const computerHand = deck.splice(0, 5);
-
-console.log(playerHand, computerHand);
 const pile = [deck.shift()];
 
 function topCard() {
@@ -32,12 +29,9 @@ function canPlay(card) {
   return card.shape === top.shape || card.number === top.number;
 }
 
-console.log("Top card:", topCard());
-console.log("Playable:", playerHand.filter(canPlay));
 function playCard(hand, index) {
   const card = hand[index];
   if (!canPlay(card)) {
-    console.log("You can't play that card.");
     return false;
   }
   hand.splice(index, 1);
@@ -55,14 +49,13 @@ function drawCard(hand) {
   }
   hand.push(deck.shift());
 }
+
 function computerTurn() {
   const index = computerHand.findIndex(canPlay);
   if (index !== -1) {
     playCard(computerHand, index);
-    console.log("Computer played:", topCard());
   } else {
     drawCard(computerHand);
-    console.log("Computer drew a card.");
   }
 }
 
@@ -71,17 +64,26 @@ function checkWinner() {
   if (computerHand.length === 0) return "Computer wins!";
   return null;
 }
+
+const symbols = { circle: "●", triangle: "▲", cross: "✚", square: "■", star: "★" };
+
+function cardHTML(card) {
+  return symbols[card.shape] + "<small>" + card.number + "</small>";
+}
+
 function showGame() {
   const handDiv = document.getElementById("hand");
   const pileDiv = document.getElementById("pile");
   const message = document.getElementById("message");
 
-  pileDiv.textContent = "Top card: " + topCard().shape + " " + topCard().number;
+  const top = topCard();
+  pileDiv.innerHTML = '<div class="card ' + top.shape + '" style="display:inline-flex">' + cardHTML(top) + "</div>";
   handDiv.innerHTML = "";
 
   playerHand.forEach((card, index) => {
     const button = document.createElement("button");
-    button.textContent = card.shape + " " + card.number;
+    button.className = "card " + card.shape;
+    button.innerHTML = cardHTML(card);
     button.onclick = () => {
       if (playCard(playerHand, index)) {
         if (!checkWinner()) computerTurn();
@@ -91,7 +93,7 @@ function showGame() {
     handDiv.appendChild(button);
   });
 
-  message.textContent = checkWinner() || "Your turn";
+  message.textContent = checkWinner() || "Your turn (computer has " + computerHand.length + " cards)";
 }
 
 showGame();
